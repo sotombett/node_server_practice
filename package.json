@@ -1,0 +1,18 @@
+{
+  "name": "node-server-practice",
+  "version": "1.0.0",
+  "description": "Практическая работа №19: Node.js HTTP-сервер, REST API и middleware",
+  "main": "src/advanced-server.js",
+  "scripts": {
+    "start": "node src/advanced-server.js",
+    "start:basic": "node src/server.js",
+    "start:advanced": "node src/advanced-server.js"
+  },
+  "keywords": [
+    "nodejs",
+    "http",
+    "rest-api",
+    "middleware"
+  ],
+  "license": "ISC"
+}

@@ -1,0 +1,84 @@
+{
+  "info": {
+    "name": "Node.js Practice 19 API",
+    "description": "Коллекция запросов для тестирования REST API (ПР №19)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    }
+  ],
+  "item": [
+    {
+      "name": "GET Все пользователи",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/users"
+      }
+    },
+    {
+      "name": "GET Пользователь по ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/users/1"
+      }
+    },
+    {
+      "name": "POST Создать пользователя",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Алексей Смирнов\",\n  \"email\": \"alex@example.com\"\n}"
+        },
+        "url": "{{baseUrl}}/api/users"
+      }
+    },
+    {
+      "name": "PUT Обновить пользователя",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Иван Обновленный\",\n  \"email\": \"ivan.new@example.com\"\n}"
+        },
+        "url": "{{baseUrl}}/api/users/1"
+      }
+    },
+    {
+      "name": "DELETE Удалить пользователя",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/users/2"
+      }
+    },
+    {
+      "name": "GET Статус сервера",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/status"
+      }
+    },
+    {
+      "name": "GET Несуществующий маршрут (404)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/unknown"
+      }
+    }
+  ]
+}

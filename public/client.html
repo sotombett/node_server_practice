@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тестирование Node.js API</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <h1>Тестирование Node.js API</h1>
+      <p>Практическая работа №19 — HTTP-сервер, CRUD и middleware</p>
+    </header>
+
+    <main class="sections-grid">
+      <section class="section">
+        <h2>Получить всех пользователей</h2>
+        <div class="actions">
+          <button type="button" id="btn-get-users" class="btn-primary">GET /api/users</button>
+        </div>
+        <pre id="usersResult" class="output">Нажмите кнопку для загрузки...</pre>
+      </section>
+
+      <section class="section">
+        <h2>Создать пользователя</h2>
+        <form id="create-user-form" class="form-stack">
+          <input type="text" id="userName" placeholder="Имя" required>
+          <input type="email" id="userEmail" placeholder="Email" required>
+          <div class="actions">
+            <button type="submit" class="btn-primary">POST /api/users</button>
+          </div>
+        </form>
+        <pre id="createResult" class="output">Ожидание запроса...</pre>
+      </section>
+
+      <section class="section full-width">
+        <h2>Работа с конкретным пользователем</h2>
+        <div class="user-ops-grid">
+          <div class="form-stack">
+            <input type="number" id="userId" placeholder="ID пользователя" min="1" value="1">
+            <input type="text" id="updateName" placeholder="Новое имя (для PUT)">
+            <input type="email" id="updateEmail" placeholder="Новый email (для PUT)">
+          </div>
+          <div class="actions">
+            <button type="button" id="btn-get-user">GET /api/users/:id</button>
+            <button type="button" id="btn-update-user" class="btn-primary">PUT /api/users/:id</button>
+            <button type="button" id="btn-delete-user" class="btn-danger">DELETE /api/users/:id</button>
+          </div>
+        </div>
+        <pre id="userResult" class="output">Ожидание запроса...</pre>
+      </section>
+
+      <section class="section full-width">
+        <h2>Статус сервера</h2>
+        <div class="actions">
+          <button type="button" id="btn-get-status">GET /api/status</button>
+        </div>
+        <pre id="statusResult" class="output">Ожидание запроса...</pre>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <p>Endpoint по умолчанию: <code id="api-base-label">http://localhost:3000/api</code></p>
+    </footer>
+  </div>
+
+  <script src="client.js"></script>
+</body>
+</html>
